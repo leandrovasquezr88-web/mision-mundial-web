@@ -1,0 +1,172 @@
+---
+import { Image } from "astro:assets";
+import Boton from "../ui/Boton.astro";
+import templo from "@pack/imagenes/inicio-templo.jpg";
+import comunidad from "@pack/imagenes/inicio-comunidad.jpg";
+import eventos from "@pack/imagenes/inicio-eventos.jpeg";
+import congregacion from "@pack/imagenes/conocenos-congregacion.jpg";
+
+const diapositivas = [
+  {
+    titulo: "Misión Mundial",
+    texto: "Un lugar para crecer en la fe y compartir en familia.",
+    imagen: templo,
+    alt: "Espacio de reunión de Misión Mundial",
+    boton: "Conócenos",
+    href: "/conocenos",
+  },
+  {
+    titulo: "Misión Mundial: Un abrazo sin límites.",
+    texto: "Una comunidad cristiana que comparte el amor de Dios y el mensaje de Jesucristo.",
+    imagen: comunidad,
+    alt: "Personas de la comunidad de Misión Mundial",
+    boton: "Nuestra historia",
+    href: "/conocenos#historia-detalle",
+  },
+  {
+    titulo: "Una familia unida por la fe.",
+    texto: "Creemos en la importancia de caminar juntos, aprender y fortalecer nuestra relación con Dios.",
+    imagen: congregacion,
+    alt: "Congregación reunida en Misión Mundial",
+    boton: "Descubre nuestra fe",
+    href: "/conocenos#fe-detalle",
+  },
+  {
+    titulo: "Vive momentos especiales con nosotros.",
+    texto: "¡Te esperamos con los brazos abiertos!",
+    imagen: eventos,
+    alt: "Actividad de la comunidad de Misión Mundial",
+    boton: "Planifica tu visita",
+    href: "/visitanos",
+  },
+];
+---
+
+<section
+  class="carrusel-inicio relative isolate min-h-[590px] overflow-hidden bg-texto text-[#ffffff] sm:min-h-[650px]"
+  aria-label="Presentación de Misión Mundial"
+  data-carrusel
+>
+  {diapositivas.map((slide, i) => (
+    <article
+      class="carrusel-slide absolute inset-0"
+      data-diapositiva
+      aria-hidden={i === 0 ? "false" : "true"}
+      style={`opacity:${i === 0 ? 1 : 0}; pointer-events:${i === 0 ? "auto" : "none"};`}
+    >
+      <Image
+        src={slide.imagen}
+        alt={slide.alt}
+        class="absolute inset-0 h-full w-full object-cover"
+        loading={i === 0 ? "eager" : "lazy"}
+        priority={i === 0}
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#092744]/90 via-[#092744]/65 to-[#092744]/20"></div>
+      <div class="relative z-10 mx-auto flex min-h-[590px] max-w-7xl items-center px-6 py-20 sm:min-h-[650px] sm:px-10 lg:px-14">
+        <div class="max-w-3xl">
+          <p class="mb-5 text-sm font-bold tracking-[0.24em] text-[#ffffff]/85 uppercase">Un abrazo sin límites</p>
+          <h1 class="text-4xl leading-tight font-bold tracking-tight text-[#ffffff] sm:text-5xl md:text-6xl lg:text-7xl" data-revelar>
+            {slide.titulo}
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[#ffffff]/90 sm:text-xl">{slide.texto}</p>
+          <div class="mt-8">
+            <a href={slide.href} class="inline-flex min-h-12 items-center rounded-marca bg-[#ffffff] px-6 py-3 font-bold text-[#087FC4] shadow-marca transition hover:-translate-y-0.5 hover:bg-[#f1f5f9]">
+              {slide.boton} <span class="ml-2" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  ))}
+
+  <div class="absolute right-5 bottom-7 left-5 z-20 mx-auto flex max-w-7xl items-center justify-between gap-3 sm:right-10 sm:bottom-9 sm:left-10 lg:px-4">
+    <div class="flex items-center gap-2" aria-label="Seleccionar diapositiva">
+      {diapositivas.map((_, i) => (
+        <button
+          type="button"
+          class="carrusel-indicador h-2.5 rounded-full bg-[#ffffff]/55 transition-all"
+          style={`width:${i === 0 ? "2.2rem" : "0.65rem"};`}
+          aria-label={`Ir a la diapositiva ${i + 1}`}
+          aria-current={i === 0 ? "true" : "false"}
+          data-indicador={i}
+        ></button>
+      ))}
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" class="carrusel-control" data-anterior aria-label="Diapositiva anterior">←</button>
+      <button type="button" class="carrusel-control" data-siguiente aria-label="Diapositiva siguiente">→</button>
+      <button type="button" class="carrusel-control hidden sm:inline-flex" data-pausa aria-label="Pausar carrusel">Ⅱ</button>
+    </div>
+  </div>
+  <span class="sr-only" aria-live="polite" data-anuncio></span>
+</section>
+
+<style>
+  .carrusel-slide { transition: opacity 700ms ease; }
+  .carrusel-control {
+    display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center;
+    justify-content: center; border: 1px solid rgb(255 255 255 / .65);
+    border-radius: 9999px; background: rgb(8 39 68 / .35); color: white;
+    font-size: 1.25rem; font-weight: 700; backdrop-filter: blur(8px);
+  }
+  .carrusel-control:hover { background: white; color: #087fc4; }
+  .carrusel-indicador[aria-current="true"] { background: white; }
+  @media (prefers-reduced-motion: reduce) {
+    .carrusel-slide, .carrusel-control, .carrusel-indicador { transition: none; }
+  }
+</style>
+
+<script>
+  const carrusel = document.querySelector<HTMLElement>("[data-carrusel]");
+  if (carrusel && !carrusel.hasAttribute("data-iniciado")) {
+    carrusel.setAttribute("data-iniciado", "true");
+    const slides = Array.from(carrusel.querySelectorAll<HTMLElement>("[data-diapositiva]"));
+    const dots = Array.from(carrusel.querySelectorAll<HTMLButtonElement>("[data-indicador]"));
+    const prev = carrusel.querySelector<HTMLButtonElement>("[data-anterior]");
+    const next = carrusel.querySelector<HTMLButtonElement>("[data-siguiente]");
+    const pause = carrusel.querySelector<HTMLButtonElement>("[data-pausa]");
+    const announce = carrusel.querySelector<HTMLElement>("[data-anuncio]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0;
+    let paused = reduced;
+    let timer;
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.style.opacity = active ? "1" : "0";
+        slide.style.pointerEvents = active ? "auto" : "none";
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+      dots.forEach((dot, i) => {
+        dot.setAttribute("aria-current", i === current ? "true" : "false");
+        dot.style.width = i === current ? "2.2rem" : ".65rem";
+      });
+      if (announce) announce.textContent = `Diapositiva ${current + 1} de ${slides.length}`;
+    }
+    function stop() { if (timer) window.clearInterval(timer); }
+    function start() {
+      stop();
+      if (!paused && !reduced) timer = window.setInterval(() => show(current + 1), 6500);
+    }
+    prev?.addEventListener("click", () => { show(current - 1); start(); });
+    next?.addEventListener("click", () => { show(current + 1); start(); });
+    dots.forEach((dot) => dot.addEventListener("click", () => {
+      show(Number(dot.getAttribute("data-indicador")));
+      start();
+    }));
+    pause?.addEventListener("click", () => {
+      paused = !paused;
+      pause.textContent = paused ? "▶" : "Ⅱ";
+      pause.setAttribute("aria-label", paused ? "Reanudar carrusel" : "Pausar carrusel");
+      start();
+    });
+    carrusel.addEventListener("mouseenter", stop);
+    carrusel.addEventListener("mouseleave", start);
+    carrusel.addEventListener("focusin", stop);
+    carrusel.addEventListener("focusout", start);
+    show(0);
+    start();
+  }
+</script>

@@ -1,0 +1,21 @@
+---
+import Seccion from "../ui/Seccion.astro";
+const opciones = [
+  { icono: "🙏", titulo: "Pide oración", texto: "Queremos escucharte y acompañarte en oración.", href: "/contacto#peticiones-oracion", accion: "Compartir petición" },
+  { icono: "🤝", titulo: "Únete a una célula", texto: "Comparte, aprende y fortalece tu fe junto a otras personas.", href: "/celulas", accion: "Conocer las células" },
+  { icono: "🏡", titulo: "Soy nuevo", texto: "Descubre cómo puedes visitarnos y formar parte de nuestra comunidad.", href: "/visitanos", accion: "Planificar mi visita" },
+];
+---
+<Seccion id="conectate" etiqueta="Da el siguiente paso" titulo="Encuentra tu lugar en nuestra familia.">
+  <p class="max-w-3xl text-texto-suave">Queremos acompañarte en tu camino de fe. Descubre las diferentes maneras de conectarte con Misión Mundial.</p>
+  <div class="mt-8 grid gap-5 md:grid-cols-3" data-revelar-cascada>
+    {opciones.map((opcion) => (
+      <a href={opcion.href} class="group rounded-marca border border-borde bg-superficie p-6 shadow-marca transition hover:-translate-y-1 hover:border-marca">
+        <span class="text-4xl" aria-hidden="true">{opcion.icono}</span>
+        <h3 class="mt-4 font-titulos text-xl font-bold">{opcion.titulo}</h3>
+        <p class="mt-2 text-texto-suave">{opcion.texto}</p>
+        <span class="mt-5 inline-flex font-bold text-marca underline underline-offset-4">{opcion.accion} →</span>
+      </a>
+    ))}
+  </div>
+</Seccion>

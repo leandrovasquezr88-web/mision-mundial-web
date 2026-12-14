@@ -1,0 +1,31 @@
+MISIÓN MUNDIAL — ACTUALIZACIÓN P3
+
+ABRIR EN VISUAL STUDIO CODE
+1. Descomprime este ZIP.
+2. Abre Visual Studio Code.
+3. Ve a Archivo > Abrir carpeta y selecciona la carpeta mision-mundial-p3 (la que contiene package.json).
+4. Abre Terminal > Nueva terminal.
+5. Ejecuta: npm install
+6. Cuando termine, ejecuta: npm run dev
+7. Abre en el navegador la dirección que muestre Astro (normalmente http://localhost:4321).
+
+PARA REVISAR EL PROYECTO
+- Detén el servidor con Ctrl + C.
+- Ejecuta: npm run verificar
+- Para volver a abrir la web: npm run dev
+
+CAMBIOS INCLUIDOS
+- Carrusel inicial de cuatro diapositivas con avance automático, flechas, indicadores y pausa.
+- Respeta la preferencia del sistema para reducir movimiento.
+- Secciones adicionales en Inicio para comunidad, conexión, galería, eventos, ubicación y preguntas frecuentes.
+- Cinco gadgets adaptados a Misión Mundial: Cifras, Galería de arrastre/ampliación, Preguntas, Ubicación y horario, y WhatsApp flotante.
+- Las cuatro tarjetas de Conócenos enlazan a sus secciones correspondientes.
+- Footer reorganizado; el correo aparece como enlace etiquetado «Correo».
+- Enlaces a redes, mapa y WhatsApp conservados desde los datos institucionales del proyecto.
+- Fotografías cargadas desde los recursos del proyecto para que Astro las procese durante la compilación.
+
+NOTAS
+- Se mantuvieron los colores, tipografías, logo y estructura general de Misión Mundial.
+- No se inventaron testimonios ni nombres de pastores. El gadget de cifras usa únicamente los grupos y el propósito descritos en el brief.
+- El PDF explica que los archivos originales de gadgets estaban en un archivo aparte llamado gadgets.zip, que no venía entre los archivos adjuntos. Por eso estos componentes se implementaron directamente en Astro, siguiendo las funciones descritas en el PDF.
+- Se requiere Node.js 22.19 o superior, según package.json.

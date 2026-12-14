@@ -1,0 +1,29 @@
+---
+import { sitio } from "../datos/sitio";
+---
+<a
+  href={sitio.whatsapp}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="whatsapp-flotante"
+  aria-label="Abrir conversación con Misión Mundial por WhatsApp"
+>
+  <span aria-hidden="true">☏</span>
+  <span class="whatsapp-texto">Hablemos por WhatsApp</span>
+</a>
+<style>
+  .whatsapp-flotante {
+    position: fixed; z-index: 60; right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom)); display: inline-flex;
+    align-items: center; gap: .65rem; border-radius: 9999px; padding: .85rem 1.15rem;
+    background: #087fc4; color: #fff; font-weight: 700; box-shadow: 0 5px 20px rgb(0 0 0 / .2);
+    text-decoration: none; transition: transform .2s ease, opacity .2s ease;
+  }
+  .whatsapp-flotante:hover { transform: translateY(-3px); }
+  .whatsapp-flotante span:first-child { font-size: 1.35rem; line-height: 1; }
+  @media (max-width: 420px) {
+    .whatsapp-flotante { width: 3.4rem; height: 3.4rem; justify-content: center; padding: 0; }
+    .whatsapp-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { .whatsapp-flotante { transition: none; } }
+</style>

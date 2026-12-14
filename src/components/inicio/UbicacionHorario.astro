@@ -1,0 +1,26 @@
+---
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import { sitio } from "../../datos/sitio";
+---
+<Seccion id="visita-rapida" etiqueta="Planifica tu visita" titulo="Hay un lugar para ti.">
+  <div class="grid gap-6 overflow-hidden rounded-marca border border-borde bg-superficie shadow-marca md:grid-cols-[1.1fr_.9fr]">
+    <iframe
+      title="Mapa de ubicación de Misión Mundial en Quito"
+      src="https://www.google.com/maps?q=Fray+Bartolome+de+las+Casas+RG43%2BQP+Quito+Ecuador&output=embed"
+      class="min-h-72 w-full md:min-h-[360px]"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+    <div class="flex flex-col items-start justify-center p-6 sm:p-9">
+      <p class="text-sm font-bold tracking-widest text-marca uppercase">Culto general</p>
+      <p class="mt-2 font-titulos text-3xl font-bold">{sitio.horarioCulto}</p>
+      <h3 class="mt-7 font-titulos text-lg font-bold">Nuestra dirección</h3>
+      <p class="mt-2 text-texto-suave">{sitio.direccion}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <Boton href={sitio.googleMaps}>Cómo llegar</Boton>
+        <Boton href="/visitanos" variante="secundario">Más información</Boton>
+      </div>
+    </div>
+  </div>
+</Seccion>

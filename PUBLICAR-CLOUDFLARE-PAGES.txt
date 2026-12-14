@@ -1,0 +1,24 @@
+PUBLICAR MISION MUNDIAL EN CLOUDFLARE PAGES
+==========================================
+
+La captura muestra que el proyecto actual se despliega como Worker. El Build terminó correctamente; el fallo está en Deploying porque se ejecuta `npx wrangler deploy`.
+
+Para seguir el manual UIDE debes crear un proyecto Cloudflare Pages, no desplegar este sitio como Worker.
+
+1. Cloudflare > Workers & Pages > Create application > Pages > Connect to Git.
+2. Selecciona el repositorio de Misión Mundial.
+3. Crea un proyecto Pages nuevo. Nombre sugerido: mision-mundial-web.
+4. Framework preset: Astro (o None si no aparece).
+5. Build command: npm run build
+6. Build output directory: dist
+7. Root directory: /
+8. No configures un Deploy command. En Pages no debe usarse `npx wrangler deploy`.
+9. Guarda y despliega.
+
+SITEMAP: En la terminal de VS Code, dentro de la carpeta del proyecto, ejecuta `npx astro add sitemap --yes`. Luego ejecuta `npm run build`. Si compila, haz commit y push a GitHub. No edites package-lock.json manualmente.
+
+URL: La configuración incluida usa https://mision-mundial-web.pages.dev. Si eliges otro nombre, cambia `site` en astro.config.mjs y la URL Sitemap de public/robots.txt para que coincidan con la URL pública real.
+
+SEARCH CONSOLE: Hazlo solo cuando el sitio esté publicado y puedas abrir su URL. Google debe proporcionarte la etiqueta de verificación; no uses códigos de ejemplo.
+
+Incluido: canonical, datos estructurados Organization, descripciones propias para páginas internas, robots.txt, 404 y _headers. La página de inicio conserva la descripción general de src/datos/sitio.ts.

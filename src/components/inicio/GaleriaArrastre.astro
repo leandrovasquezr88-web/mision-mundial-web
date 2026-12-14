@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import foto1 from "@pack/imagenes/eventos-galeria-01.jpg";
+import foto2 from "@pack/imagenes/eventos-galeria-02.jpg";
+import foto3 from "@pack/imagenes/eventos-galeria-03.jpg";
+import foto4 from "@pack/imagenes/eventos-jovenes.jpg";
+import foto5 from "@pack/imagenes/eventos-reuniones.jpg";
+import { redes } from "../../datos/sitio";
+const instagram = redes.find((red) => red.nombre === "Instagram")?.href ?? "https://www.instagram.com/mision.mundial/";
+const fotos = [
+  { src: foto1, alt: "Actividad de la comunidad de Misión Mundial" },
+  { src: foto2, alt: "Encuentro de Misión Mundial" },
+  { src: foto3, alt: "Momento compartido en comunidad" },
+  { src: foto4, alt: "Actividad de jóvenes de Misión Mundial" },
+  { src: foto5, alt: "Reunión de la comunidad de Misión Mundial" },
+];
+---
+<Seccion id="galeria" etiqueta="Momentos compartidos" titulo="La vida en comunidad.">
+  <p class="max-w-2xl text-texto-suave">Cada encuentro es una oportunidad para compartir, aprender y crecer juntos. Desliza para descubrir algunos momentos de nuestra comunidad.</p>
+  <div class="mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5" aria-label="Galería de fotografías de Misión Mundial">
+    {fotos.map((foto) => (
+      <figure class="min-w-[78%] snap-center overflow-hidden rounded-marca bg-superficie shadow-marca sm:min-w-[42%] lg:min-w-[30%]">
+        <button type="button" class="block w-full cursor-zoom-in" data-foto-ampliada={foto.src.src} data-foto-alt={foto.alt} aria-label={`Ampliar fotografía: ${foto.alt}`}>
+          <Image src={foto.src} alt={foto.alt} class="h-64 w-full object-cover sm:h-72" />
+        </button>
+      </figure>
+    ))}
+  </div>
+  <a href={instagram} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 font-bold text-marca underline underline-offset-4">Síguenos en Instagram ↗</a>
+  <dialog data-galeria-dialog class="m-auto w-[min(92vw,900px)] max-w-none rounded-marca bg-superficie p-3 shadow-2xl backdrop:bg-[#071b2e]/85">
+    <div class="flex items-center justify-between gap-4 p-2">
+      <p class="text-sm font-semibold text-texto">Galería de Misión Mundial</p>
+      <button type="button" data-cerrar-galeria class="rounded-full border border-borde px-3 py-1 font-bold text-texto" aria-label="Cerrar fotografía ampliada">✕</button>
+    </div>
+    <img data-galeria-img src="" alt="" class="max-h-[75vh] w-full rounded-marca object-contain" />
+  </dialog>
+</Seccion>
+<script>
+  const galeriaDialog = document.querySelector<HTMLDialogElement>("[data-galeria-dialog]");
+  const galeriaImg = galeriaDialog?.querySelector<HTMLImageElement>("[data-galeria-img]");
+  document.querySelectorAll("[data-foto-ampliada]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      if (!galeriaDialog || !galeriaImg) return;
+      galeriaImg.src = boton.getAttribute("data-foto-ampliada") || "";
+      galeriaImg.alt = boton.getAttribute("data-foto-alt") || "Fotografía de Misión Mundial";
+      galeriaDialog.showModal();
+    });
+  });
+  galeriaDialog?.querySelector<HTMLButtonElement>("[data-cerrar-galeria]")?.addEventListener("click", () => galeriaDialog.close());
+  galeriaDialog?.addEventListener("click", (evento) => {
+    if (evento.target === galeriaDialog) galeriaDialog.close();
+  });
+</script>

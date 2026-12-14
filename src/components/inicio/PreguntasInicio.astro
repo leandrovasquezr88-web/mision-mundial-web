@@ -1,0 +1,21 @@
+---
+import Seccion from "../ui/Seccion.astro";
+const preguntas = [
+  { pregunta: "¿A qué hora se reúnen?", respuesta: "Nuestro culto general es los domingos a las 9:30 a. m." },
+  { pregunta: "¿Dónde está ubicada Misión Mundial?", respuesta: "Estamos en Fray Bartolomé de las Casas, Quito, Ecuador. Puedes abrir la ubicación en Google Maps desde la sección de visita." },
+  { pregunta: "¿Puedo asistir con mi familia?", respuesta: "¡Claro que sí! Nuestra comunidad recibe a niños, adolescentes, jóvenes, adultos y familias." },
+  { pregunta: "¿Cómo puedo conocer los ministerios?", respuesta: "En la sección Conócenos encontrarás información sobre nuestros espacios de enseñanza, adoración y comunidad." },
+];
+---
+<Seccion id="preguntas" etiqueta="Información útil" titulo="Preguntas frecuentes.">
+  <div class="mx-auto max-w-3xl space-y-3">
+    {preguntas.map((item) => (
+      <details class="group rounded-marca border border-borde bg-superficie p-5 shadow-marca">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-titulos font-bold">
+          <span>{item.pregunta}</span><span class="text-xl text-marca transition-transform group-open:rotate-180" aria-hidden="true">⌄</span>
+        </summary>
+        <p class="mt-4 leading-relaxed text-texto-suave">{item.respuesta}</p>
+      </details>
+    ))}
+  </div>
+</Seccion>

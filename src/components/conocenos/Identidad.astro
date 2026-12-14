@@ -1,0 +1,107 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import historia from "@pack/imagenes/conocenos-historia.jpeg";
+import fe from "@pack/imagenes/conocenos-fe.jpg";
+import pastores from "@pack/imagenes/conocenos-pastores.jpg";
+import ministerios from "@pack/imagenes/conocenos-ministerios.jpg";
+import Boton from "../ui/Boton.astro";
+
+const pilares = [
+  {
+    icono: "📖",
+    titulo: "Misión",
+    descripcion:
+      "Compartir el mensaje de Jesucristo y acompañar a las personas en el fortalecimiento de su fe mediante la enseñanza bíblica, la oración y el servicio.",
+  },
+  {
+    icono: "👁️",
+    titulo: "Visión",
+    descripcion:
+      "Ser una comunidad cristiana que impacte positivamente a las familias y a la sociedad, compartiendo el amor de Dios.",
+  },
+  {
+    icono: "💎",
+    titulo: "Valores",
+    descripcion: "Fe, amor, unidad, respeto, solidaridad y compromiso con Dios.",
+  },
+];
+const equipo = [
+  { titulo: "Nuestra historia", resumen: "Conoce cómo nació esta familia de fe.", href: "#historia-detalle", imagen: historia, alt: "Fotografía histórica de Misión Mundial" },
+  { titulo: "Nuestra fe", resumen: "Descubre el fundamento que nos une.", href: "#fe-detalle", imagen: fe, alt: "Biblia abierta durante un momento de enseñanza" },
+  { titulo: "Nuestros pastores", resumen: "Conoce al equipo que acompaña a la comunidad.", href: "#pastores-detalle", imagen: pastores, alt: "Fotografía del equipo pastoral de Misión Mundial" },
+  { titulo: "Nuestros ministerios", resumen: "Encuentra espacios para cada etapa de la vida.", href: "#ministerios-detalle", imagen: ministerios, alt: "Actividad de los ministerios de Misión Mundial" },
+];
+---
+
+<Seccion id="identidad" titulo="Nuestra identidad.">
+  <p class="mx-auto max-w-3xl text-center text-texto-suave" data-revelar>
+    En Misión Mundial creemos que nuestra identidad se construye a través de la fe, el amor y el
+    compromiso con Dios. Nuestra misión, visión y valores representan el propósito que nos une como
+    familia cristiana y nos guían para compartir el mensaje de Jesucristo y servir a nuestra
+    comunidad.
+  </p>
+  <ul class="mt-10 grid gap-6 sm:grid-cols-3" data-revelar-cascada>
+    {pilares.map((pilar) => (
+      <li class="flex flex-col items-center rounded-marca bg-superficie p-6 text-center shadow-marca borde-marca">
+        <span class="mb-4 text-4xl" aria-hidden="true">{pilar.icono}</span>
+        <h3 class="mb-2 font-titulos text-xl font-bold">{pilar.titulo}</h3>
+        <p class="text-texto-suave">{pilar.descripcion}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-16">
+    <h2 class="text-center font-titulos text-2xl font-bold md:text-3xl">Conoce más sobre nosotros</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-revelar-cascada>
+      {equipo.map((item) => (
+        <a href={item.href} class="group overflow-hidden rounded-marca bg-superficie shadow-marca borde-marca transition hover:-translate-y-1">
+          <div class="overflow-hidden">
+            <Image src={item.imagen} alt={item.alt} class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div class="p-4">
+            <h3 class="font-titulos font-bold">{item.titulo} <span class="text-marca" aria-hidden="true">→</span></h3>
+            <p class="mt-2 text-sm text-texto-suave">{item.resumen}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Seccion>
+
+<Seccion id="historia-detalle" titulo="Nuestra historia.">
+  <div class="grid items-center gap-8 md:grid-cols-2">
+    <div>
+      <p class="leading-relaxed text-texto-suave">Misión Mundial es una iglesia que nació con el propósito de compartir el mensaje de Jesucristo. A través de la enseñanza bíblica, la oración y el trabajo en comunidad, buscamos seguir creciendo como una familia de fe.</p>
+    </div>
+    <Image src={historia} alt="Fotografía histórica de Misión Mundial" class="h-64 w-full rounded-marca object-cover shadow-marca md:h-80" />
+  </div>
+</Seccion>
+
+<Seccion id="fe-detalle" titulo="Nuestra fe.">
+  <div class="grid items-center gap-8 md:grid-cols-2">
+    <Image src={fe} alt="Biblia abierta durante un momento de enseñanza" class="h-64 w-full rounded-marca object-cover shadow-marca md:h-80" />
+    <p class="leading-relaxed text-texto-suave">Creemos en Dios y en el mensaje de salvación de Jesucristo. Reconocemos la Biblia como fundamento de nuestra fe y buscamos vivir sus enseñanzas mediante el amor, la oración y la comunión con los demás.</p>
+  </div>
+</Seccion>
+
+<Seccion id="pastores-detalle" titulo="Personas que nos guían.">
+  <div class="grid items-center gap-8 md:grid-cols-2">
+    <p class="leading-relaxed text-texto-suave">Conoce a quienes acompañan y orientan espiritualmente a nuestra comunidad, dedicando su tiempo al servicio de Dios y de las personas.</p>
+    <Image src={pastores} alt="Fotografía del equipo pastoral de Misión Mundial" class="h-64 w-full rounded-marca object-cover shadow-marca md:h-80" />
+  </div>
+</Seccion>
+
+<Seccion id="ministerios-detalle" titulo="Una iglesia para toda la familia.">
+  <div class="grid items-center gap-8 md:grid-cols-2">
+    <Image src={ministerios} alt="Actividad de los ministerios de Misión Mundial" class="h-64 w-full rounded-marca object-cover shadow-marca md:h-80" />
+    <div>
+      <p class="leading-relaxed text-texto-suave">En Misión Mundial compartimos diferentes espacios de enseñanza, adoración y comunidad para fortalecer nuestra relación con Dios.</p>
+      <ul class="mt-5 space-y-3 text-texto-suave">
+        <li><strong class="text-texto">Niños:</strong> Espacios de aprendizaje bíblico adaptados a los más pequeños.</li>
+        <li><strong class="text-texto">Jóvenes:</strong> Actividades para fortalecer la fe y construir amistades.</li>
+        <li><strong class="text-texto">Adultos y familias:</strong> Encuentros para crecer espiritualmente y compartir en comunidad.</li>
+      </ul>
+      <div class="mt-6"><Boton href="/visitanos">Planifica tu visita</Boton></div>
+    </div>
+  </div>
+</Seccion>
